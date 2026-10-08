@@ -179,20 +179,15 @@ export const SessionProvider = ({ children }: SessionProviderProps) => {
     didInitRef.current = true;
 
     const at = localStorage.getItem(LS_ACCESS);
+    const dec = at ? decodeJWT(at) : null;
 
-    if (!at) {
+    if (!dec) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSessionState("refreshing");
       refreshAccessToken()
         .then(({ data }) => applyNewSession(data.accessToken, data.user))
         .catch(() => clearSession())
         .finally(() => setInitialized(true));
-      return;
-    }
-
-    const dec = decodeJWT(at);
-    if (!dec) {
-      setInitialized(true);
       return;
     }
 

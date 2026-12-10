@@ -1,11 +1,22 @@
 jordao.dev, vps.jordao.dev {
-    handle_path /api/* {
-        reverse_proxy api:8081 {
-            flush_interval -1
+    route {
+        # Rotas /api do próprio Next (src/app/api). Precisam vir antes da API Java;
+        # ao criar uma pasta nova lá, inclua o prefixo aqui.
+        @nextApi path /api/auth/* /api/credentials/* /api/dashboard/* /api/health /api/jwt/* /api/magiclink/* /api/push/* /api/totp/*
+        handle @nextApi {
+            reverse_proxy app:3000
+        }
+
+        handle_path /api/* {
+            reverse_proxy api:8081 {
+                flush_interval -1
+            }
+        }
+
+        handle {
+            reverse_proxy app:3000
         }
     }
-
-    reverse_proxy app:3000
 }
 
 www.jordao.dev {

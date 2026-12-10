@@ -22,9 +22,7 @@ export const useOnlineStatus = (): OnlineStatusState => {
           cache: "no-store",
         });
 
-        if (response?.ok) {
-          setIsOnline(true);
-        }
+        setIsOnline(response.ok);
       } catch (e) {
         console.log(e);
         setIsOnline(false);

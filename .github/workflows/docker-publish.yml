@@ -23,7 +23,7 @@ jobs:
       NEXT_PUBLIC_GITHUB_URL: https://github.com/Jordaobm
       NEXT_PUBLIC_GITHUB_REPO_URL: https://github.com/Jordaobm/dev-showcase
       NEXT_PUBLIC_LINKEDIN_URL: https://linkedin.com/in/jordao-beghetto-massariol
-      NEXT_PUBLIC_CONTACT_EMAIL: ci@example.com
+      NEXT_PUBLIC_CONTACT_EMAIL: jbmassariol@gmail.com
       NEXT_PUBLIC_MDN_URL: https://developer.mozilla.org/
       VAPID_SUBJECT: mailto:ci@example.com
       NEXT_PUBLIC_SUPABASE_URL: https://ci-placeholder.supabase.co

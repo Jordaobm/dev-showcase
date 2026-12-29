@@ -2,6 +2,14 @@ services:
   app:
     image: ghcr.io/jordaobm/dev-showcase:latest
     pull_policy: always
+    labels:
+      otel.service: dev-showcase-next
+    logging:
+      driver: json-file
+      options:
+        labels: otel.service
+        max-size: "10m"
+        max-file: "3"
     env_file:
       - .env.local
     restart: unless-stopped
